@@ -3,8 +3,8 @@ const interactiveSection = document.querySelector(".interactive-demo");
 // Only run on pages that contain the interactive section.
 if (interactiveSection) {
   // 1. Change the welcome message when the button is clicked.
-  const welcomeButton = document.getElementById("welcome-button");
-  const welcomeMessage = document.getElementById("welcome-message");
+   const welcomeButton = document.querySelector("#welcome-button");
+  const welcomeMessage = document.querySelector("#welcome-message");
   let showingNewMessage = false;
 
   welcomeButton.addEventListener("click", function () {
