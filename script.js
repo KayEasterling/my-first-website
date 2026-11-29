@@ -49,13 +49,13 @@ if (interactiveSection) {
     goalLabel.textContent = goalText;
 
     removeButton.type = "button";
-    removeButton.textContent = "Remove";
+    removeButton.textContent = "Delete";
     removeButton.classList.add("remove-goal");
-    removeButton.setAttribute("aria-label", `Remove goal: ${goalText}`);
+    removeButton.setAttribute("aria-label", `Delete goal: ${goalText}`);
 
     removeButton.addEventListener("click", function () {
       listItem.remove();
-      goalStatus.textContent = `Removed goal: ${goalText}`;
+      goalStatus.textContent = `Deleted goal: ${goalText}`;
       goalInput.focus();
     });
 
