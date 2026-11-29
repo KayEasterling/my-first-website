@@ -68,3 +68,61 @@ if (interactiveSection) {
     goalInput.focus();
   });
 }
+
+// Optional bonus: fetch public GitHub profile data.
+const githubButton = document.querySelector("#load-github");
+
+if (githubButton) {
+  const githubStatus = document.querySelector("#github-status");
+  const githubDetails = document.querySelector("#github-details");
+
+  githubButton.addEventListener("click", async function () {
+    githubButton.disabled = true;
+    githubStatus.textContent = "Loading GitHub profile...";
+    githubDetails.hidden = true;
+
+    try {
+      const response = await fetch(
+        "https://api.github.com/users/KayEasterling",
+        {
+          headers: {
+            Accept: "application/vnd.github+json"
+          }
+        }
+      );
+
+      // Handle unsuccessful responses, including rate limits.
+      if (!response.ok) {
+        throw new Error("GitHub request failed.");
+      }
+
+      const profile = await response.json();
+
+      // Check that the expected data was returned.
+      if (
+        typeof profile.login !== "string" ||
+        typeof profile.public_repos !== "number" ||
+        typeof profile.followers !== "number"
+      ) {
+        throw new Error("Unexpected profile data.");
+      }
+
+      document.querySelector("#github-username").textContent =
+        profile.login;
+
+      document.querySelector("#github-repositories").textContent =
+        profile.public_repos;
+
+      document.querySelector("#github-followers").textContent =
+        profile.followers;
+
+      githubDetails.hidden = false;
+      githubStatus.textContent = "GitHub profile loaded.";
+    } catch (error) {
+      githubStatus.textContent =
+        "Unable to load the GitHub profile. Please try again later.";
+    } finally {
+      githubButton.disabled = false;
+    }
+  });
+}
