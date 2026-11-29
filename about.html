@@ -38,7 +38,7 @@
       <p id="contact-note">This practice form checks your entries but does not send messages. To contact me, use the email link above.</p>
 
       <form id="contact-form" method="post" aria-describedby="contact-note">
-        <p>All fields are required.</p>
+        <p>Name, email, and message are required. Phone number is optional.</p>
 
         <div id="contact-errors" class="error-summary" tabindex="-1" aria-labelledby="contact-errors-title" hidden>
           <h3 id="contact-errors-title">Please fix the following:</h3>
@@ -64,12 +64,13 @@
 
         <div class="form-field">
           <label for="phone">Phone number (optional)</label>
-          <input
-            type="tel"
-            id="phone"
-            name="phone"
-            autocomplete="tel"
-          >
+            <input
+             type="tel"
+             id="phone"
+             name="phone"
+             autocomplete="tel"
+            >
+        </div>
 
         <div class="form-field">
           <label for="contact-message">Message (required)</label>
