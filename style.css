@@ -272,3 +272,80 @@ fieldset .form-field:last-child {
   outline: 3px solid #38261F;
   outline-offset: 4px;
 }
+
+/* Interactive section */
+.interactive-demo {
+  margin-block: 32px;
+  padding: 24px;
+  background-color: #f8e1b6;
+  color: #38261f;
+  border: 2px solid #542719;
+  border-radius: 8px;
+}
+
+.interactive-demo h2,
+.interactive-demo h3 {
+  color: #38261f;
+}
+
+.interactive-demo h3 {
+  margin-top: 24px;
+}
+
+.interactive-demo label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.interactive-demo input {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  padding: 8px;
+  margin-bottom: 16px;
+  border: 2px solid #542719;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #38261f;
+  font: inherit;
+}
+
+.interactive-demo input.is-typing {
+  background-color: #e9a992;
+  border-color: #38261f;
+}
+
+.interactive-demo button {
+  padding: 8px 16px;
+  border: 2px solid #542719;
+  border-radius: 4px;
+  background-color: #542719;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.interactive-demo button:hover {
+  background-color: #38261f;
+}
+
+.interactive-demo input:focus-visible,
+.interactive-demo button:focus-visible {
+  outline: 3px solid #38261f;
+  outline-offset: 4px;
+}
+
+.interactive-demo #goal-list {
+  padding-left: 24px;
+}
+
+.interactive-demo #goal-list li {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.interactive-demo .remove-goal {
+  margin: 8px;
+}
