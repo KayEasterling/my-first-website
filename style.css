@@ -349,3 +349,12 @@ fieldset .form-field:last-child {
 .interactive-demo .remove-goal {
   margin: 8px;
 }
+
+#welcome-button:focus-visible,
+#contact-form input:focus-visible,
+#contact-form textarea:focus-visible,
+#contact-form button:focus-visible,
+#contact-form a:focus-visible {
+  outline: 3px solid #38261f;
+  outline-offset: 4px;
+}
