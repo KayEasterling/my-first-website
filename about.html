@@ -143,7 +143,50 @@
         }
       });
 
-      // Use custom errors only after the validation handler is ready.
+
+// Clear each field's error once the visitor corrects its value.
+form.addEventListener("input", (event) => {
+  status.textContent = "";
+
+  const field = event.target;
+  const fieldSettings = fields.find(
+    (item) => item.id === field.id
+  );
+
+  // The phone number is optional and has no required-field error.
+  if (!fieldSettings) {
+    return;
+  }
+
+  // Only check fields that currently have a displayed error.
+  if (field.getAttribute("aria-invalid") !== "true") {
+    return;
+  }
+
+  const hasValue = field.value.trim() !== "";
+  const hasValidFormat = field.validity.valid;
+
+  if (hasValue && hasValidFormat) {
+    const error = document.getElementById(field.id + "-error");
+
+    error.textContent = "";
+    error.hidden = true;
+    field.removeAttribute("aria-invalid");
+
+    // Remove this field from the error summary too.
+    const summaryLink = errorList.querySelector(
+      `a[href="#${field.id}"]`
+    );
+
+    if (summaryLink) {
+      summaryLink.parentElement.remove();
+    }
+
+    summary.hidden = errorList.children.length === 0;
+    status.textContent = `${fieldSettings.label} error cleared.`;
+  }
+});
+      
       form.noValidate = true;
       document.getElementById('contact-submit').disabled = false;
     })();
