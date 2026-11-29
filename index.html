@@ -31,6 +31,47 @@
       <h2>Projects</h2>
       <p>I am working on adding some style to my current website.</p>
     </section>
+  <section class="interactive-demo" aria-labelledby="interactive-heading">
+  <h2 id="interactive-heading">My Interactive Corner</h2>
+
+  <h3>Welcome Message</h3>
+  <p id="welcome-message" aria-live="polite">
+    Welcome to my website!
+  </p>
+  <button id="welcome-button" type="button">
+    Change message
+  </button>
+
+    <h3>Introduce Yourself</h3>
+  <label for="visitor-name">Your name</label>
+  <input
+    id="visitor-name"
+    type="text"
+    autocomplete="given-name"
+    maxlength="60"
+    aria-describedby="name-help"
+  >
+  <p id="name-help">
+    Start typing to change the input's background color.
+  </p>
+
+   <h3>My Learning Goals</h3>
+  <p>Add something you would like to learn.</p>
+
+  <form id="goal-form">
+    <label for="goal-input">New learning goal</label>
+    <input
+      id="goal-input"
+      type="text"
+      maxlength="120"
+      required
+    >
+    <button type="submit">Add goal</button>
+  </form>
+
+  <p id="goal-status" role="status"></p>
+  <ul id="goal-list"></ul>
+</section>
   </main>
   <footer>
     <p class="note">Thanks for stopping by!</p>
