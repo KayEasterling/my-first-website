@@ -478,3 +478,7 @@ footer, footer p {
   max-width: 100%;
   height: auto;
 }
+
+footer .note {
+  color: #fff;
+}
