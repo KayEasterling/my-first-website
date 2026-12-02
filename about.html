@@ -178,10 +178,8 @@ form.addEventListener("input", (event) => {
     return;
   }
 
-  const hasValue = field.value.trim() !== "";
-  const hasValidFormat = field.validity.valid;
-
-  if (hasValue && hasValidFormat) {
+ if (field.value.trim() !== "") {
+  {
     const error = document.getElementById(field.id + "-error");
 
     error.textContent = "";
