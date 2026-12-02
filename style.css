@@ -472,3 +472,9 @@ footer, footer p {
   background-color: var(--brick-blue);
   color: white;
 }
+
+.about-photo {
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+}
