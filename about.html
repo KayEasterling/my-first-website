@@ -179,8 +179,7 @@ form.addEventListener("input", (event) => {
   }
 
  if (field.value.trim() !== "") {
-  {
-    const error = document.getElementById(field.id + "-error");
+  const error = document.getElementById(field.id + "-error");
 
     error.textContent = "";
     error.hidden = true;
