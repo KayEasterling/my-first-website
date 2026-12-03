@@ -484,19 +484,61 @@ footer .note {
 }
 
 .build-brick {
+  --brick-color: #c92332;
+  --brick-surface: #fff0f1;
+
   margin-block: 16px;
-  padding: 12px 16px;
-  border: 2px solid currentColor;
-  border-bottom-width: 5px;
+  padding: 12px 16px 16px;
+  border: 2px solid var(--brick-color);
+  border-bottom-width: 6px;
   border-radius: 8px;
+  background-color: var(--brick-surface);
+  color: #16233f;
+}
+
+/* Give the four bricks different colors. */
+.build-brick:nth-of-type(2) {
+  --brick-color: #205db5;
+  --brick-surface: #edf4ff;
+}
+
+.build-brick:nth-of-type(3) {
+  --brick-color: #a66a00;
+  --brick-surface: #fff4cc;
+}
+
+.build-brick:nth-of-type(4) {
+  --brick-color: #247743;
+  --brick-surface: #eaf7ee;
+}
+
+/* Draw four raised studs across the top of each brick. */
+.build-brick::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 10px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background-color: var(--brick-color);
+  box-shadow:
+    22px 0 var(--brick-color),
+    44px 0 var(--brick-color),
+    66px 0 var(--brick-color);
 }
 
 .build-brick summary {
+  padding-block: 8px;
   cursor: pointer;
   font-weight: 700;
 }
 
 .build-brick summary:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid #16233f;
   outline-offset: 4px;
+}
+
+.build-brick a {
+  color: #164d9d;
+  text-decoration: underline;
 }
