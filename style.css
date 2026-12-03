@@ -482,3 +482,21 @@ footer, footer p {
 footer .note {
   color: #fff;
 }
+
+.build-brick {
+  margin-block: 16px;
+  padding: 12px 16px;
+  border: 2px solid currentColor;
+  border-bottom-width: 5px;
+  border-radius: 8px;
+}
+
+.build-brick summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.build-brick summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
